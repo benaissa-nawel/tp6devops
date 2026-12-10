@@ -1,0 +1,27 @@
+name: DevSecOps Security Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install security tools
+        run: |
+          pip install bandit checkov
+
+      - name: Scan Python code
+        run: bandit -r python/
+
+      - name: Scan Terraform
+        run: checkov -d terraform/
